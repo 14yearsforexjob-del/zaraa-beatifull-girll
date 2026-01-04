@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zahra Zahira</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #ff5fa2, #120016);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+}
+
+.container {
+  text-align: center;
+  z-index: 2;
+  max-width: 900px;
+  padding: 20px;
+}
+
+.title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.2em;
+  margin-bottom: 20px;
+  animation: glowText 2s infinite alternate;
+}
+
+.quote {
+  font-size: 1.4em;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  opacity: 0.95;
+}
+
+.highlight {
+  color: #ff9ad5;
+  font-weight: 600;
+  text-shadow: 0 0 10px #ff5fa2, 0 0 30px #ff5fa2;
+}
+
+.heart {
+  width: 160px;
+  height: 160px;
+  background: #ff2f92;
+  position: relative;
+  transform: rotate(-45deg);
+  margin: 0 auto;
+  animation: beat 1s infinite;
+  box-shadow: 0 0 40px #ff2f92, 0 0 80px #ff5fa2;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  width: 160px;
+  height: 160px;
+  background: #ff2f92;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before {
+  top: -80px;
+  left: 0;
+}
+
+.heart::after {
+  left: 80px;
+  top: 0;
+}
+
+@keyframes beat {
+  0% { transform: rotate(-45deg) scale(1); }
+  50% { transform: rotate(-45deg) scale(1.25); }
+  100% { transform: rotate(-45deg) scale(1); }
+}
+
+@keyframes glowText {
+  from {
+    text-shadow: 0 0 10px #ff5fa2, 0 0 20px #ff5fa2;
+  }
+  to {
+    text-shadow: 0 0 25px #ff9ad5, 0 0 60px #ff5fa2;
+  }
+}
+
+/* falling hearts */
+span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: pink;
+  transform: rotate(45deg);
+  animation: fall linear infinite;
+}
+
+span::before,
+span::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: pink;
+  border-radius: 50%;
+}
+
+span::before { top: -7px; left: 0; }
+span::after { left: 7px; top: 0; }
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(45deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="title">Zahra Zahira</div>
+
+  <div class="quote">
+    Who is more beautiful than <span class="highlight">Zahra Zahira</span>?  
+    <br>
+    The most beautiful woman I have ever seen!
+  </div>
+
+  <div class="heart"></div>
+</div>
+
+<script>
+for (let i = 0; i < 35; i++) {
+  const h = document.createElement("span");
+  h.style.left = Math.random() * window.innerWidth + "px";
+  h.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  h.style.opacity = Math.random();
+  h.style.transform = "scale(" + (Math.random() + 0.5) + ") rotate(45deg)";
+  document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
